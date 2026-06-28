@@ -1,0 +1,205 @@
+Build a complete, production-ready, modern restaurant website with the following requirements.
+
+BUSINESS INFORMATION
+
+* Restaurant Name: [NAME]
+* Location: [FULL ADDRESS]
+* Cuisine Type: [CUISINE]
+* Famous Items & Prices: [ITEMS]
+* Opening Hours: [HOURS]
+* Google Rating: [GOOGLE RATING]
+* Target Audience: [WHO]
+* Google Maps Link: https://maps.app.goo.gl/whJGAkqwJHoqd5Ar7
+
+DESIGN REQUIREMENTS
+
+* Professional restaurant branding
+* Warm orange, yellow, cream, and white color palette
+* Modern UI/UX with smooth animations
+* Mobile-first responsive design
+* Fast loading and SEO-friendly
+* Attractive typography
+* Professional food-focused layout
+* Sticky navigation bar
+* Smooth scrolling between sections
+* Clean footer with contact details
+
+SECTION 1: HERO SECTION
+
+* Full-width hero banner
+* High-quality food background image
+* Restaurant name prominently displayed
+* Tagline based on cuisine type
+* "View Menu" button
+* "Order on WhatsApp" button
+* Display Google rating with star icons
+* Display address and opening status (Open/Closed)
+
+SECTION 2: ABOUT THE RESTAURANT
+
+* Restaurant story
+* Cuisine specialties
+* Why customers love the restaurant
+* Key highlights with icons
+
+SECTION 3: FULL MENU
+
+* Categorized menu sections
+* Display all items with prices
+* Attractive menu cards
+* Search functionality
+* Filter by category
+* Highlight best-selling items
+* Add "Chef Special" badges
+
+SECTION 4: PHOTO GALLERY
+
+* Responsive image gallery
+* Lightbox image preview
+* Grid layout
+* Food photos, restaurant photos, and ambience photos
+
+SECTION 5: CUSTOMER REVIEWS
+
+* Review cards
+* Star ratings
+* Customer testimonials
+* Average rating display
+* Animated review slider
+
+SECTION 6: OPENING HOURS
+
+* Weekly schedule table
+* Current status indicator
+* Open now / Closed now logic
+* Contact information
+
+SECTION 7: LOCATION & MAP
+
+* Embedded Google Map
+* Directions button
+* Full address display
+* Parking information section
+
+SECTION 8: CONTACT SECTION
+
+* Phone number
+* WhatsApp contact button
+* Contact form
+* Email field
+* Quick inquiry form
+
+UNIQUE FEATURE #1: LEAD COLLECTION POPUP
+Create a professional popup that appears:
+
+* After 10 seconds on page
+* Or when user scrolls 50%
+* Collect:
+
+  * Name
+  * Phone Number
+  * Optional Email
+* Offer:
+  "Get Exclusive Offers, Festival Discounts & Free Updates"
+* Store leads in database
+* Admin dashboard to view leads
+* Export leads to CSV
+
+UNIQUE FEATURE #2: FESTIVAL WHATSAPP GREETING SYSTEM
+Create an admin panel where restaurant owner can:
+
+* View all collected leads
+* Select festival templates
+* Schedule greetings
+* Send WhatsApp promotional messages
+
+Festival templates:
+
+* Diwali
+* Sankranti
+* Ugadi
+* Dussehra
+* Christmas
+* New Year
+* Independence Day
+* Custom Festival
+
+Admin Features:
+
+* Lead management
+* Message templates
+* Schedule messages
+* Delivery tracking dashboard
+* WhatsApp integration-ready architecture
+
+UNIQUE FEATURE #3: LOYALTY REWARDS PROGRAM
+Create a digital loyalty system:
+
+* Customer enters phone number
+* Earn points for every order
+* Reward tracking dashboard
+* Loyalty card UI
+* Progress bar
+* Coupon generation
+
+Rewards:
+
+* 5 Visits = Free Dessert
+* 10 Visits = 10% Discount
+* 20 Visits = Free Meal
+
+Admin Features:
+
+* Manage rewards
+* Track customers
+* View loyalty analytics
+* Generate coupons
+
+WHATSAPP ORDERING SYSTEM
+
+* Floating WhatsApp button
+* Pre-filled order message
+* Mobile-friendly
+* Visible on all pages
+* Quick order CTA
+
+SEO REQUIREMENTS
+
+* Complete meta tags
+* Open Graph tags
+* Local business schema markup
+* Restaurant schema markup
+* Sitemap generation
+* SEO-friendly URLs
+
+PERFORMANCE REQUIREMENTS
+
+* Lighthouse score above 90
+* Optimized images
+* Lazy loading
+* Fast page speed
+* Accessibility compliance
+
+TECH STACK
+
+* React + Vite
+* Tailwind CSS
+* Node.js backend
+* Database for lead storage (Supabase or PostgreSQL)
+* Responsive on all devices
+* Clean reusable components
+
+DELIVERABLES
+
+1. Complete frontend
+2. Backend API
+3. Database schema
+4. Admin dashboard
+5. Lead collection system
+6. Loyalty rewards system
+7. WhatsApp integration
+8. Festival greeting management
+9. Deployment instructions
+10. Sample restaurant data populated throughout the website
+
+Generate all source code, folder structure, database tables, API routes, and deployment configuration necessary to run the project.

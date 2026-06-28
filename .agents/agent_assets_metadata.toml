@@ -1,0 +1,50 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "UTBsSMXgFdKuTQgNJWRn6"
+uri = "file://artifacts/restaurant/public/hero-dosa.png"
+type = "image"
+title = "Dosa hero image"
+
+[[generated]]
+id = "ykg74x3xAMWFM-LnpjhDv"
+uri = "file://artifacts/restaurant/public/gallery/dosa-1.png"
+type = "image"
+title = "Crispy Ghee Roast Dosa"
+
+[[generated]]
+id = "NsHGGqiC8Mls6Kf5Bmg-r"
+uri = "file://artifacts/restaurant/public/gallery/idli-vada.png"
+type = "image"
+title = "Steaming Idli and Vada"
+
+[[generated]]
+id = "3y19RhxzE8KqNcSDtBPkL"
+uri = "file://artifacts/restaurant/public/gallery/filter-coffee.png"
+type = "image"
+title = "Filter Coffee"
+
+[[generated]]
+id = "wVhDINMnAKrlvdfoOMok_"
+uri = "file://artifacts/restaurant/public/gallery/mysore-masala.png"
+type = "image"
+title = "Mysore Masala Dosa"
+
+[[generated]]
+id = "qvlzzsocxzCLRl_cE4ABv"
+uri = "file://artifacts/restaurant/public/gallery/thali.png"
+type = "image"
+title = "South Indian Thali"
+
+[[generated]]
+id = "qiPFh5vgmMwEFVbKBoTYz"
+uri = "file://artifacts/restaurant/public/gallery/ambience-1.png"
+type = "image"
+title = "Restaurant Ambience"
+
+[[generated]]
+id = "_7QKb-sVY7YAatY5OIHWq"
+uri = "file://artifacts/restaurant/public/gallery/chef-dosa.png"
+type = "image"
+title = "Chef Cooking Dosa"
