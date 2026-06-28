@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: Api
   version: 0.1.0
-  description: Pancha Kattu Dosa Restaurant API
+  description: Restaurant API (Pancha Kattu Dosa + Sri Nithya Tiffins)
 servers:
   - url: /api
     description: Base API path
@@ -17,6 +17,8 @@ tags:
     description: Contact form operations
   - name: admin
     description: Admin dashboard operations
+  - name: snt
+    description: Sri Nithya Tiffins operations
 paths:
   /healthz:
     get:
@@ -229,6 +231,274 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Greeting"
+
+  # ── Sri Nithya Tiffins ──────────────────────────────────────────────────────
+
+  /snt/leads:
+    post:
+      operationId: sntSubmitLead
+      tags: [snt]
+      summary: SNT lead collection (10% off popup)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SntLeadInput"
+      responses:
+        "201":
+          description: Lead saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntLead"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    get:
+      operationId: sntGetLeads
+      tags: [snt]
+      summary: Get SNT leads (admin)
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntLeadList"
+
+  /snt/loyalty/status:
+    get:
+      operationId: sntGetLoyaltyStatus
+      tags: [snt]
+      summary: Get SNT loyalty status by phone
+      parameters:
+        - name: phone
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Loyalty status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntLoyaltyCustomer"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /snt/loyalty/checkin:
+    post:
+      operationId: sntLoyaltyCheckin
+      tags: [snt]
+      summary: Record a visit for SNT loyalty
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SntCheckinInput"
+      responses:
+        "200":
+          description: Updated loyalty status
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntLoyaltyCustomer"
+
+  /snt/loyalty/customers:
+    get:
+      operationId: sntGetLoyaltyCustomers
+      tags: [snt]
+      summary: Get all SNT loyalty customers (admin)
+      responses:
+        "200":
+          description: List of loyalty customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SntLoyaltyCustomer"
+
+  /snt/special:
+    get:
+      operationId: sntGetSpecial
+      tags: [snt]
+      summary: Get today's special
+      responses:
+        "200":
+          description: Today's special item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntTodaysSpecial"
+        "404":
+          description: No special set
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: sntUpdateSpecial
+      tags: [snt]
+      summary: Update today's special (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SntSpecialInput"
+      responses:
+        "200":
+          description: Updated special
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntTodaysSpecial"
+
+  /snt/preorder:
+    post:
+      operationId: sntSubmitPreorder
+      tags: [snt]
+      summary: Submit a pickup pre-order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SntPreorderInput"
+      responses:
+        "201":
+          description: Pre-order created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntPreorder"
+    get:
+      operationId: sntGetPreorders
+      tags: [snt]
+      summary: Get all pre-orders (admin)
+      responses:
+        "200":
+          description: List of pre-orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SntPreorder"
+
+  /snt/feedback:
+    post:
+      operationId: sntSubmitFeedback
+      tags: [snt]
+      summary: Submit customer feedback
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SntFeedbackInput"
+      responses:
+        "201":
+          description: Feedback saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntFeedback"
+    get:
+      operationId: sntGetFeedback
+      tags: [snt]
+      summary: Get all feedback (admin)
+      responses:
+        "200":
+          description: List of feedback
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SntFeedback"
+
+  /snt/greetings/templates:
+    get:
+      operationId: sntGetFestivalTemplates
+      tags: [snt]
+      summary: Get SNT festival WhatsApp templates
+      responses:
+        "200":
+          description: List of festival templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FestivalTemplate"
+
+  /snt/greetings:
+    get:
+      operationId: sntGetGreetings
+      tags: [snt]
+      summary: Get SNT scheduled greetings
+      responses:
+        "200":
+          description: List of greetings
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SntGreeting"
+    post:
+      operationId: sntScheduleGreeting
+      tags: [snt]
+      summary: Schedule an SNT festival greeting
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SntGreetingInput"
+      responses:
+        "201":
+          description: Greeting scheduled
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntGreeting"
+
+  /snt/admin/stats:
+    get:
+      operationId: sntGetAdminStats
+      tags: [snt]
+      summary: Get SNT admin stats
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SntAdminStats"
 
 components:
   schemas:
@@ -471,3 +741,290 @@ components:
       required:
         - festival
         - message
+
+    # ── Sri Nithya Tiffins schemas ───────────────────────────────────────────
+
+    SntLead:
+      type: object
+      properties:
+        id:
+          type: integer
+        phone:
+          type: string
+        name:
+          type: ["string", "null"]
+        email:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - phone
+        - createdAt
+
+    SntLeadInput:
+      type: object
+      properties:
+        phone:
+          type: string
+          minLength: 10
+        name:
+          type: string
+        email:
+          type: string
+      required:
+        - phone
+
+    SntLeadList:
+      type: object
+      properties:
+        leads:
+          type: array
+          items:
+            $ref: "#/components/schemas/SntLead"
+        total:
+          type: integer
+        page:
+          type: integer
+        limit:
+          type: integer
+      required:
+        - leads
+        - total
+        - page
+        - limit
+
+    SntLoyaltyCustomer:
+      type: object
+      properties:
+        id:
+          type: integer
+        phone:
+          type: string
+        name:
+          type: string
+        visits:
+          type: integer
+        birthday:
+          type: ["string", "null"]
+        nextFreeMealAt:
+          type: integer
+        lastFreeMealAt:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+      required:
+        - id
+        - phone
+        - name
+        - visits
+        - nextFreeMealAt
+        - createdAt
+
+    SntCheckinInput:
+      type: object
+      properties:
+        phone:
+          type: string
+          minLength: 10
+        name:
+          type: string
+        birthday:
+          type: string
+      required:
+        - phone
+        - name
+
+    SntTodaysSpecial:
+      type: object
+      properties:
+        id:
+          type: integer
+        item:
+          type: string
+        description:
+          type: string
+        price:
+          type: integer
+        updatedAt:
+          type: string
+      required:
+        - id
+        - item
+        - description
+        - price
+        - updatedAt
+
+    SntSpecialInput:
+      type: object
+      properties:
+        item:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        price:
+          type: integer
+      required:
+        - item
+        - description
+        - price
+
+    SntPreorder:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        items:
+          type: string
+        pickupTime:
+          type: string
+        notes:
+          type: ["string", "null"]
+        status:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - phone
+        - items
+        - pickupTime
+        - status
+        - createdAt
+
+    SntPreorderInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        phone:
+          type: string
+          minLength: 10
+        items:
+          type: string
+          minLength: 1
+        pickupTime:
+          type: string
+          minLength: 1
+        notes:
+          type: string
+      required:
+        - name
+        - phone
+        - items
+        - pickupTime
+
+    SntFeedback:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: ["string", "null"]
+        rating:
+          type: integer
+        message:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - rating
+        - message
+        - createdAt
+
+    SntFeedbackInput:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        phone:
+          type: string
+        rating:
+          type: integer
+          minimum: 1
+          maximum: 5
+        message:
+          type: string
+          minLength: 1
+      required:
+        - name
+        - rating
+        - message
+
+    SntGreeting:
+      type: object
+      properties:
+        id:
+          type: integer
+        festival:
+          type: string
+        message:
+          type: string
+        scheduledAt:
+          type: ["string", "null"]
+        sentCount:
+          type: integer
+        status:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - festival
+        - message
+        - sentCount
+        - status
+        - createdAt
+
+    SntGreetingInput:
+      type: object
+      properties:
+        festival:
+          type: string
+          minLength: 1
+        message:
+          type: string
+          minLength: 1
+        scheduledAt:
+          type: string
+      required:
+        - festival
+        - message
+
+    SntAdminStats:
+      type: object
+      properties:
+        totalLeads:
+          type: integer
+        totalLoyaltyCustomers:
+          type: integer
+        totalPreorders:
+          type: integer
+        totalFeedback:
+          type: integer
+        avgRating:
+          type: number
+        recentPreorders:
+          type: array
+          items:
+            $ref: "#/components/schemas/SntPreorder"
+      required:
+        - totalLeads
+        - totalLoyaltyCustomers
+        - totalPreorders
+        - totalFeedback
+        - avgRating
+        - recentPreorders

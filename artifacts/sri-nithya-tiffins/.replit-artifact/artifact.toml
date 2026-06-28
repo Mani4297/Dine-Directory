@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/snt/"
+title = "Sri Nithya Tiffins"
+version = "1.0.0"
+id = "artifacts/sri-nithya-tiffins"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/snt/" ]
+localPort = 19900
+
+[services.development]
+run = "pnpm --filter @workspace/sri-nithya-tiffins run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/sri-nithya-tiffins", "run", "build" ]
+publicDir = "artifacts/sri-nithya-tiffins/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19900"
+BASE_PATH = "/snt/"
